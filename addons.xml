@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <addons>
-  <addon id="plugin.video.nanziowtv.vip" name="NanziowTv-VIP" version="0.3.5" provider-name="NANZIOW">
+  <addon id="plugin.video.nanziowtv.vip" name="NanziowTv-VIP" version="0.3.7" provider-name="NANZIOW">
     <requires>
       <import addon="xbmc.python" version="3.0.0" />
     </requires>
@@ -9,7 +9,7 @@
     </extension>
     <extension point="xbmc.addon.metadata">
       <summary lang="it_IT">Menu multisezione, playlist e cataloghi JSON compatibili</summary>
-      <description lang="it_IT">Addon Kodi indipendente con interfaccia NanziowTv-VIP, menu a categorie, playlist M3U, guida EPG XMLTV e interoperabilità con cataloghi JSON legacy per link HTTP/HTTPS autorizzati.</description>
+      <description lang="it_IT">Addon Kodi indipendente con interfaccia NanziowTv-VIP, menu a categorie, playlist M3U, guida EPG XMLTV, PVR IPTV Simple e interoperabilità con cataloghi JSON legacy per link HTTP/HTTPS autorizzati.</description>
       <platform>all</platform>
       <license>GPL-3.0-or-later</license>
       <source>https://github.com/NANZIOW/NanziowTV-VIP</source>
