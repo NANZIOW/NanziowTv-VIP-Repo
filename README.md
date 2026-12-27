@@ -22,6 +22,6 @@ Il workflow GitHub Actions compila l'addon leggendo la versione direttamente da 
 
 ## Stato
 
-Versione sorgente corrente: **0.3.0**. Oltre al menu a categorie e alle playlist M3U, è disponibile un primo livello di interoperabilità con cataloghi JSON in formato MandraKodi: cartelle remote e link HTTP/HTTPS diretti. Resolver speciali, EPG, sport, on-demand, radio e player esterni sono ancora in fase di integrazione.
+Versione sorgente corrente: **0.3.1**. Oltre al menu a categorie e alle playlist M3U, è disponibile un primo livello di interoperabilità con cataloghi JSON in formato MandraKodi: cartelle remote e link HTTP/HTTPS diretti. Resolver speciali, EPG, sport, on-demand, radio e player esterni sono ancora in fase di integrazione.
 
 La build automatica controlla XML, JSON, sintassi Python e integrità ZIP. La compatibilità va comunque provata sulle versioni Kodi 20, 21 e 22 e su dispositivi reali. La mappatura tecnica delle funzioni MandraKodi e il piano di porting sono nel file docs/MANDRAKODI_AUDIT.md della repository sorgente.
