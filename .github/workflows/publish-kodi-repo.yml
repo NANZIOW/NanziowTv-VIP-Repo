@@ -1,0 +1,92 @@
+name: Publish Kodi repository
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-kodi-repo.yml"
+      - "README.md"
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout distribution repository
+        uses: actions/checkout@v4
+      - name: Checkout addon source
+        uses: actions/checkout@v4
+        with:
+          repository: NANZIOW/NanziowTV-VIP
+          ref: main
+          path: source
+      - name: Build addon and repository packages
+        run: |
+          set -euo pipefail
+          mkdir -p dist/plugin.video.nanziowtv.vip dist/repository.nanziowtv.vip
+          cp -a source/plugin.video.nanziowtv.vip/. /tmp/video-addon/
+          (cd /tmp/video-addon && zip -qr "$GITHUB_WORKSPACE/dist/plugin.video.nanziowtv.vip/plugin.video.nanziowtv.vip-0.1.1.zip" . -x "*/__pycache__/*")
+          cat > /tmp/repository-addon.xml <<'XML'
+          <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+          <addon id="repository.nanziowtv.vip" name="NanziowTv-VIP Repository" version="1.0.0" provider-name="NANZIOW">
+            <requires><import addon="xbmc.addon" version="20.0.0"/></requires>
+            <extension point="xbmc.addon.repository" name="NanziowTv-VIP Repository">
+              <dir>
+                <info compressed="false">https://raw.githubusercontent.com/NANZIOW/NanziowTv-VIP-Repo/main/addons.xml</info>
+                <checksum>https://raw.githubusercontent.com/NANZIOW/NanziowTv-VIP-Repo/main/addons.xml.md5</checksum>
+                <datadir zip="true">https://raw.githubusercontent.com/NANZIOW/NanziowTv-VIP-Repo/main/</datadir>
+              </dir>
+            </extension>
+            <extension point="xbmc.addon.metadata">
+              <summary lang="it_IT">Repository ufficiale NanziowTv-VIP</summary>
+              <description lang="it_IT">Distribuzione e aggiornamenti dell'addon NanziowTv-VIP.</description>
+              <platform>all</platform>
+              <license>MIT</license>
+              <source>https://github.com/NANZIOW/NanziowTv-VIP-Repo</source>
+            </extension>
+          </addon>
+          XML
+          mkdir -p /tmp/repository-addon
+          cp /tmp/repository-addon.xml /tmp/repository-addon/addon.xml
+          (cd /tmp/repository-addon && zip -qr "$GITHUB_WORKSPACE/dist/repository.nanziowtv.vip/repository.nanziowtv.vip-1.0.0.zip" .)
+          python - <<'PY'
+          import hashlib, pathlib, xml.etree.ElementTree as ET
+          root = pathlib.Path("dist")
+          video = pathlib.Path("source/plugin.video.nanziowtv.vip/addon.xml")
+          repo = pathlib.Path("/tmp/repository-addon.xml")
+          addons = ET.Element("addons")
+          addons.append(ET.parse(video).getroot())
+          addons.append(ET.parse(repo).getroot())
+          ET.indent(addons, space="  ")
+          data = ET.tostring(addons, encoding="utf-8", xml_declaration=True)
+          (root / "addons.xml").write_bytes(data)
+          (root / "addons.xml.md5").write_text(hashlib.md5(data).hexdigest(), encoding="ascii")
+          for p in (root / "addons.xml", root / "addons.xml.md5"):
+              print(p, p.stat().st_size)
+          PY
+          python - <<'PY'
+          import pathlib, zipfile, xml.etree.ElementTree as ET
+          for p in pathlib.Path("dist").rglob("*.zip"):
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None, p
+                  names = z.namelist()
+                  assert "addon.xml" in names, (p, names)
+                  ET.fromstring(z.read("addon.xml"))
+              print("ZIP OK:", p)
+          ET.parse("dist/addons.xml")
+          print("Repository index XML OK")
+          PY
+      - name: Publish generated repository files
+        run: |
+          set -euo pipefail
+          cp -a dist/. .
+          rm -rf source
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add addons.xml addons.xml.md5 plugin.video.nanziowtv.vip repository.nanziowtv.vip
+          if git diff --cached --quiet; then
+            echo "No repository changes to publish."
+          else
+            git commit -m "Publish Kodi repository packages"
+            git push
+          fi
