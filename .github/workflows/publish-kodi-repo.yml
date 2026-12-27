@@ -111,5 +111,6 @@ jobs:
             echo "No repository changes to publish."
           else
             git commit -m "Publish Kodi repository packages"
+            git pull --rebase origin main
             git push
           fi
