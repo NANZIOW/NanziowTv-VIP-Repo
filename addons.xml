@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <addons>
-  <addon id="plugin.video.nanziowtv.vip" name="NanziowTv-VIP" version="0.3.0" provider-name="NANZIOW">
+  <addon id="plugin.video.nanziowtv.vip" name="NanziowTv-VIP" version="0.3.1" provider-name="NANZIOW">
     <requires>
       <import addon="xbmc.python" version="3.0.0" />
     </requires>
