@@ -84,7 +84,6 @@ jobs:
           set -euo pipefail
           cp -a dist/. .
           rm -rf source
-          rm -rf repository.nanziowtv.vip
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add addons.xml addons.xml.md5 plugin.video.nanziowtv.vip repository.nanziowtv.vip
