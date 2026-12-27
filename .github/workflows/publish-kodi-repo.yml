@@ -47,7 +47,7 @@ jobs:
           XML
           mkdir -p /tmp/repository.nanziowtv.vip
           cp /tmp/repository.nanziowtv.vip.xml /tmp/repository.nanziowtv.vip/addon.xml
-          (cd /tmp && zip -qr "$GITHUB_WORKSPACE/dist/repository.nanziowtv.vip/repository.nanziowtv.vip-1.0.0.zip" repository-addon)
+          (cd /tmp && zip -qr "$GITHUB_WORKSPACE/dist/repository.nanziowtv.vip/repository.nanziowtv.vip-1.0.0.zip" repository.nanziowtv.vip)
 
           python - <<'PY'
           import hashlib, pathlib, xml.etree.ElementTree as ET
@@ -84,7 +84,7 @@ jobs:
           set -euo pipefail
           cp -a dist/. .
           rm -rf source
-          rm -rf repository-addon
+          rm -rf repository.nanziowtv.vip
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add addons.xml addons.xml.md5 plugin.video.nanziowtv.vip repository.nanziowtv.vip
