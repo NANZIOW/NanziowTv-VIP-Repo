@@ -25,6 +25,12 @@ jobs:
       - name: Build addon and repository packages
         run: |
           set -euo pipefail
+          python -m pip install --disable-pip-version-check cairosvg
+          python - <<'PY'
+          import cairosvg
+          cairosvg.svg2png(url="source/plugin.video.nanziowtv.vip/resources/media/icon.svg", write_to="source/plugin.video.nanziowtv.vip/resources/media/icon.png", output_width=512, output_height=512)
+          cairosvg.svg2png(url="source/plugin.video.nanziowtv.vip/resources/media/fanart.svg", write_to="source/plugin.video.nanziowtv.vip/resources/media/fanart.png", output_width=1280, output_height=720)
+          PY
           VERSION="$(python -c 'import xml.etree.ElementTree as ET; print(ET.parse("source/plugin.video.nanziowtv.vip/addon.xml").getroot().attrib["version"])')"
           mkdir -p "dist/plugin.video.nanziowtv.vip" dist/repository.nanziowtv.vip
           (cd source && zip -qr "$GITHUB_WORKSPACE/dist/plugin.video.nanziowtv.vip/plugin.video.nanziowtv.vip-$VERSION.zip" plugin.video.nanziowtv.vip -x "*/__pycache__/*")
