@@ -3,7 +3,7 @@
 Repository ufficiale per installare e aggiornare l'addon Kodi NanziowTv-VIP.
 
 ## Versione addon
-0.4.0 — menu multisezione configurabile, cataloghi JSON per categoria, playlist M3U, EPG XMLTV, radio JSON, artwork originale e resolver locale per URL diretti HTTP/HTTPS.
+0.4.1 — menu multisezione configurabile, cataloghi JSON per categoria, playlist M3U, EPG XMLTV, radio JSON, artwork originale, resolver locale per URL diretti HTTP/HTTPS, preferiti e cronologia locale.
 
 ## Installazione
 In Kodi: Add-on → Installa da file ZIP (per il repository ZIP) oppure aggiungi la sorgente repository:
