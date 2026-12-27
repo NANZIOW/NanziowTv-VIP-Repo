@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<addons>
+  <addon id="plugin.video.nanziowtv.vip" name="NanziowTv-VIP" version="0.1.1" provider-name="NANZIOW">
+    <requires>
+      <import addon="xbmc.python" version="3.0.0" />
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+      <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="it_IT">Catalogo per sorgenti video autorizzate</summary>
+      <description lang="it_IT">Addon Kodi indipendente con supporto a playlist M3U HTTP/HTTPS autorizzate.</description>
+      <platform>all</platform>
+      <license>GPL-3.0-or-later</license>
+      <source>https://github.com/NANZIOW/NanziowTV-VIP</source>
+    </extension>
+  </addon>
+  <addon id="repository.nanziowtv.vip" name="NanziowTv-VIP Repository" version="1.0.0" provider-name="NANZIOW">
+    <requires>
+      <import addon="xbmc.addon" version="20.0.0" />
+    </requires>
+    <extension point="xbmc.addon.repository" name="NanziowTv-VIP Repository">
+      <dir>
+        <info compressed="false">https://raw.githubusercontent.com/NANZIOW/NanziowTv-VIP-Repo/main/addons.xml</info>
+        <checksum>https://raw.githubusercontent.com/NANZIOW/NanziowTv-VIP-Repo/main/addons.xml.md5</checksum>
+        <datadir zip="true">https://raw.githubusercontent.com/NANZIOW/NanziowTv-VIP-Repo/main/</datadir>
+      </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="it_IT">Repository ufficiale NanziowTv-VIP</summary>
+      <description lang="it_IT">Distribuzione e aggiornamenti dell'addon NanziowTv-VIP.</description>
+      <platform>all</platform>
+      <license>MIT</license>
+      <source>https://github.com/NANZIOW/NanziowTv-VIP-Repo</source>
+    </extension>
+  </addon>
+</addons>
