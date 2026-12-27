@@ -24,8 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist/plugin.video.nanziowtv.vip dist/repository.nanziowtv.vip
-          cp -a source/plugin.video.nanziowtv.vip/. /tmp/video-addon/
-          (cd /tmp/video-addon && zip -qr "$GITHUB_WORKSPACE/dist/plugin.video.nanziowtv.vip/plugin.video.nanziowtv.vip-0.1.1.zip" . -x "*/__pycache__/*")
+          (cd source && zip -qr "$GITHUB_WORKSPACE/dist/plugin.video.nanziowtv.vip/plugin.video.nanziowtv.vip-0.1.1.zip" plugin.video.nanziowtv.vip -x "*/__pycache__/*")
           cat > /tmp/repository-addon.xml <<'XML'
           <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
           <addon id="repository.nanziowtv.vip" name="NanziowTv-VIP Repository" version="1.0.0" provider-name="NANZIOW">
@@ -48,7 +47,8 @@ jobs:
           XML
           mkdir -p /tmp/repository-addon
           cp /tmp/repository-addon.xml /tmp/repository-addon/addon.xml
-          (cd /tmp/repository-addon && zip -qr "$GITHUB_WORKSPACE/dist/repository.nanziowtv.vip/repository.nanziowtv.vip-1.0.0.zip" .)
+          (cd /tmp && zip -qr "$GITHUB_WORKSPACE/dist/repository.nanziowtv.vip/repository.nanziowtv.vip-1.0.0.zip" repository-addon)
+
           python - <<'PY'
           import hashlib, pathlib, xml.etree.ElementTree as ET
           root = pathlib.Path("dist")
@@ -70,8 +70,11 @@ jobs:
               with zipfile.ZipFile(p) as z:
                   assert z.testzip() is None, p
                   names = z.namelist()
-                  assert "addon.xml" in names, (p, names)
-                  ET.fromstring(z.read("addon.xml"))
+                  expected = ("plugin.video.nanziowtv.vip/addon.xml"
+                              if p.name.startswith("plugin.video.")
+                              else "repository-addon/addon.xml")
+                  assert expected in names, (p, names)
+                  ET.fromstring(z.read(expected))
               print("ZIP OK:", p)
           ET.parse("dist/addons.xml")
           print("Repository index XML OK")
@@ -81,6 +84,7 @@ jobs:
           set -euo pipefail
           cp -a dist/. .
           rm -rf source
+          rm -rf repository-addon
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add addons.xml addons.xml.md5 plugin.video.nanziowtv.vip repository.nanziowtv.vip
