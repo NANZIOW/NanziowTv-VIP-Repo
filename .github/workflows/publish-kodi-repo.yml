@@ -1,4 +1,4 @@
-name: Publish Kodi repository (validated source)
+name: Publish Kodi repository (validated source, addon 0.4.1)
 on:
   workflow_dispatch:
   schedule:
