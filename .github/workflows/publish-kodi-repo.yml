@@ -1,4 +1,4 @@
-name: Publish Kodi repository
+name: Publish Kodi repository (validated source)
 on:
   workflow_dispatch:
   schedule:
@@ -22,6 +22,19 @@ jobs:
           repository: NANZIOW/NanziowTV-VIP
           ref: main
           path: source
+      - name: Validate addon source and run unit tests
+        run: |
+          cd source
+          python - <<'PY'
+          import ast, json, pathlib, xml.etree.ElementTree as ET
+          root = pathlib.Path("plugin.video.nanziowtv.vip")
+          ET.parse(root / "addon.xml")
+          ET.parse(root / "resources/settings.xml")
+          json.loads((root / "resources/data/menu.json").read_text(encoding="utf-8"))
+          for path in root.rglob("*.py"):
+              ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+          PY
+          python -m unittest discover -s tests -v
       - name: Build addon and repository packages
         run: |
           set -euo pipefail
