@@ -25,7 +25,7 @@ jobs:
           set -euo pipefail
           mkdir -p dist/plugin.video.nanziowtv.vip dist/repository.nanziowtv.vip
           (cd source && zip -qr "$GITHUB_WORKSPACE/dist/plugin.video.nanziowtv.vip/plugin.video.nanziowtv.vip-0.1.1.zip" plugin.video.nanziowtv.vip -x "*/__pycache__/*")
-          cat > /tmp/repository-addon.xml <<'XML'
+          cat > /tmp/repository.nanziowtv.vip.xml <<'XML'
           <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
           <addon id="repository.nanziowtv.vip" name="NanziowTv-VIP Repository" version="1.0.0" provider-name="NANZIOW">
             <requires><import addon="xbmc.addon" version="20.0.0"/></requires>
@@ -45,15 +45,15 @@ jobs:
             </extension>
           </addon>
           XML
-          mkdir -p /tmp/repository-addon
-          cp /tmp/repository-addon.xml /tmp/repository-addon/addon.xml
+          mkdir -p /tmp/repository.nanziowtv.vip
+          cp /tmp/repository.nanziowtv.vip.xml /tmp/repository.nanziowtv.vip/addon.xml
           (cd /tmp && zip -qr "$GITHUB_WORKSPACE/dist/repository.nanziowtv.vip/repository.nanziowtv.vip-1.0.0.zip" repository-addon)
 
           python - <<'PY'
           import hashlib, pathlib, xml.etree.ElementTree as ET
           root = pathlib.Path("dist")
           video = pathlib.Path("source/plugin.video.nanziowtv.vip/addon.xml")
-          repo = pathlib.Path("/tmp/repository-addon.xml")
+          repo = pathlib.Path("/tmp/repository.nanziowtv.vip.xml")
           addons = ET.Element("addons")
           addons.append(ET.parse(video).getroot())
           addons.append(ET.parse(repo).getroot())
@@ -72,7 +72,7 @@ jobs:
                   names = z.namelist()
                   expected = ("plugin.video.nanziowtv.vip/addon.xml"
                               if p.name.startswith("plugin.video.")
-                              else "repository-addon/addon.xml")
+                              else "repository.nanziowtv.vip/addon.xml")
                   assert expected in names, (p, names)
                   ET.fromstring(z.read(expected))
               print("ZIP OK:", p)
