@@ -10,20 +10,18 @@ Repository ufficiale per distribuire l'addon Kodi **NanziowTv-VIP**.
 3. Attendi la notifica di installazione della repository.
 4. Apri **Installa da repository → NanziowTv-VIP Repository → Add-on video → NanziowTv-VIP**.
 
-Dopo l'installazione, gli aggiornamenti dell'addon saranno distribuiti tramite questa repository.
-
 ## Indirizzi repository
 
 - Indice: https://raw.githubusercontent.com/NANZIOW/NanziowTv-VIP-Repo/main/addons.xml
 - Codice sorgente addon: https://github.com/NANZIOW/NanziowTV-VIP
 - Repository Kodi: https://github.com/NANZIOW/NanziowTv-VIP-Repo
 
-## Pubblicazione
+## Pubblicazione e aggiornamenti
 
-Il workflow GitHub Actions `Publish Kodi repository` compila il pacchetto addon, crea il pacchetto installabile della repository, genera `addons.xml` e il relativo checksum MD5 e pubblica i file sul branch `main`.
+Il workflow GitHub Actions compila l'addon leggendo la versione direttamente da `addon.xml`, genera `addons.xml` e `addons.xml.md5`, controlla i pacchetti e pubblica i file sul branch `main`. Può essere avviato manualmente e viene inoltre eseguito ogni sei ore per sincronizzare le modifiche della repository sorgente.
 
-È possibile avviare il workflow manualmente dalla scheda **Actions**. Il primo avvio viene eseguito automaticamente dopo il commit del workflow.
+## Stato
 
-## Stato e compatibilità
+Versione sorgente corrente: **0.2.0**. Il menu a categorie è stato ricostruito con sezioni Sport, Live, On Demand, Radio, VIP Area e Help. Le sezioni non ancora collegate a sorgenti mostrano un messaggio informativo; la playlist M3U configurata dall'utente è già supportata.
 
-La versione attuale dell'addon è 0.1.1. La build automatica controlla l'integrità dei pacchetti e la struttura XML; la compatibilità va comunque provata sulle versioni Kodi 20, 21 e 22 e su dispositivi reali.
+La build automatica controlla XML, JSON, sintassi Python e integrità ZIP. La compatibilità va comunque provata sulle versioni Kodi 20, 21 e 22 e su dispositivi reali.
